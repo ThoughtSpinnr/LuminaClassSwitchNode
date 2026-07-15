@@ -1,0 +1,20 @@
+# Unreal Engine build artifacts (regenerated when the plugin is compiled in a host project)
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+
+# Compiled binaries / debug symbols
+*.dll
+*.pdb
+*.lib
+*.exp
+*.obj
+
+# IDE / OS
+.vs/
+.idea/
+.vscode/
+*.suo
+*.user
+.DS_Store
