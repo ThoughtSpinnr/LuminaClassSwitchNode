@@ -1,8 +1,8 @@
 using UnrealBuildTool;
 
-public class LuminaClassSwitchNodeEditor : ModuleRules
+public class LuminaBlueprintUtilsEditor : ModuleRules
 {
-	public LuminaClassSwitchNodeEditor(ReadOnlyTargetRules Target) : base(Target)
+	public LuminaBlueprintUtilsEditor(ReadOnlyTargetRules Target) : base(Target)
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
@@ -11,7 +11,7 @@ public class LuminaClassSwitchNodeEditor : ModuleRules
 			"Core",
 			"CoreUObject",
 			"Engine",
-			"LuminaClassSwitchNode" // this plugin's runtime module: gives us ULuminaClassSwitchLibrary
+			"LuminaBlueprintUtils" // this plugin's runtime module: gives us ULuminaClassSwitchLibrary
 		});
 
 		PrivateDependencyModuleNames.AddRange(new string[]

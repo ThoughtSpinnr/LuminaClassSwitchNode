@@ -4,12 +4,34 @@
 #include "BlueprintActionDatabaseRegistrar.h"
 #include "BlueprintNodeSpawner.h"
 #include "EdGraphSchema_K2.h"
+#include "Engine/Blueprint.h"
 #include "K2Node_CallFunction.h"
 #include "K2Node_IfThenElse.h"
 #include "KismetCompiler.h"
 #include "Kismet2/BlueprintEditorUtils.h"
 
 #define LOCTEXT_NAMESPACE "K2Node_LuminaSwitchClass"
+
+namespace
+{
+	/**
+	 * Human-friendly class name for pin labels. Blueprint-generated classes are reported by
+	 * GetName() with a trailing "_C" (e.g. "BP_Door_C"); this returns the Blueprint asset name
+	 * ("BP_Door") instead. Native class names pass through unchanged.
+	 */
+	FString GetFriendlyClassName(const UClass* Class)
+	{
+		if (Class == nullptr)
+		{
+			return TEXT("<None>");
+		}
+		if (const UBlueprint* Blueprint = UBlueprint::GetBlueprintFromClass(Class))
+		{
+			return Blueprint->GetName();
+		}
+		return Class->GetName();
+	}
+}
 
 UK2Node_LuminaSwitchClass::UK2Node_LuminaSwitchClass(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)
@@ -72,7 +94,7 @@ void UK2Node_LuminaSwitchClass::CreateCasePins()
 	{
 		UClass* CaseClass = PinClasses[Index].Get();
 		UEdGraphPin* NewPin = CreatePin(EGPD_Output, UEdGraphSchema_K2::PC_Exec, GetPinNameGivenIndex(Index));
-		NewPin->PinFriendlyName = FText::FromString(CaseClass ? CaseClass->GetName() : TEXT("<None>"));
+		NewPin->PinFriendlyName = FText::FromString(GetFriendlyClassName(CaseClass));
 	}
 }
 

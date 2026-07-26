@@ -10,7 +10,7 @@
  * Lives in the runtime module so the compiled call survives cooking.
  */
 UCLASS()
-class LUMINACLASSSWITCHNODE_API ULuminaClassSwitchLibrary : public UBlueprintFunctionLibrary
+class LUMINABLUEPRINTUTILS_API ULuminaClassSwitchLibrary : public UBlueprintFunctionLibrary
 {
 	GENERATED_BODY()
 

@@ -1,8 +1,8 @@
 using UnrealBuildTool;
 
-public class LuminaClassSwitchNode : ModuleRules
+public class LuminaBlueprintUtils : ModuleRules
 {
-	public LuminaClassSwitchNode(ReadOnlyTargetRules Target) : base(Target)
+	public LuminaBlueprintUtils(ReadOnlyTargetRules Target) : base(Target)
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 

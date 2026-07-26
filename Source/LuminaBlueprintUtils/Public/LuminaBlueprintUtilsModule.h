@@ -3,6 +3,6 @@
 #include "CoreMinimal.h"
 #include "Modules/ModuleManager.h"
 
-class FLuminaClassSwitchNodeModule : public IModuleInterface
+class FLuminaBlueprintUtilsModule : public IModuleInterface
 {
 };
