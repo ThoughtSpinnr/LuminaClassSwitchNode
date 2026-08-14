@@ -33,15 +33,24 @@ choose:
 
 - Unreal Engine 5.7
 - Works in **Blueprint-only** projects (when installed as a binary build) and in **C++** projects.
+- **Packaging** a Blueprint-only project needs a C++ toolchain installed (on Windows, Visual
+  Studio 2022 with the *Game development with C++* workload). Unreal compiles the plugin's
+  runtime module into your game executable, so the editor alone isn't enough at package time.
 
 ## Installation
 
 1. Copy the `LuminaBlueprintUtils` folder into your project's `Plugins/` directory
    (create it if it doesn't exist).
-2. Launch the project. If prompted, enable the plugin under **Edit → Plugins**, then restart.
+2. Launch the project, tick **Lumina Blueprint Utils** under **Edit → Plugins**, then restart.
 
-Blueprint-only projects require a binary build of the plugin (precompiled DLLs). C++ projects
-can use either the binary build or the source directly.
+Step 2 is required — the plugin ships disabled by default, and ticking it is what writes a
+plugin reference into your `.uproject`. In a Blueprint-only project that reference is also what
+tells Unreal to compile the runtime module into packaged builds; without it, packaging quietly
+falls back to the stock engine executable and the game fails at startup with *"module
+'LuminaBlueprintUtils' could not be found."*
+
+Blueprint-only projects need a binary build of the plugin (precompiled DLLs) to run the editor.
+C++ projects can use either the binary build or the source directly.
 
 ## Usage
 

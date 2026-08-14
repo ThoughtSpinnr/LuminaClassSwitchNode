@@ -1,3 +1,5 @@
+// Copyright 2026 Lumina Interactive. All Rights Reserved.
+
 using UnrealBuildTool;
 
 public class LuminaBlueprintUtils : ModuleRules

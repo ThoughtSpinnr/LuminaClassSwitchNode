@@ -1,30 +1,39 @@
 {
 	"FileVersion": 3,
-	"Version": 2,
-	"VersionName": "1.1.0",
+	"Version": 3,
+	"VersionName": "1.2.0",
 	"FriendlyName": "Lumina Blueprint Utils",
 	"Description": "A growing set of Blueprint utilities. Currently adds the 'Switch on Blueprint Class' and 'Switch on Actor Class' flow-control nodes, which route execution through a matching output pin based on a class reference or by casting an Actor instance.",
 	"Category": "Blueprint",
-	"CreatedBy": "",
+	"CreatedBy": "Lumina Interactive",
 	"CreatedByURL": "",
 	"DocsURL": "",
 	"MarketplaceURL": "",
 	"SupportURL": "",
+	"EngineVersion": "5.8.0",
+	"EnabledByDefault": false,
 	"CanContainContent": false,
 	"IsBetaVersion": false,
 	"IsExperimentalVersion": false,
 	"Installed": false,
-	"EnabledByDefault": true,
 	"Modules": [
 		{
 			"Name": "LuminaBlueprintUtils",
 			"Type": "Runtime",
-			"LoadingPhase": "Default"
+			"LoadingPhase": "Default",
+			"PlatformDenyList": [
+				"TVOS"
+			]
 		},
 		{
 			"Name": "LuminaBlueprintUtilsEditor",
 			"Type": "UncookedOnly",
-			"LoadingPhase": "Default"
+			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+				"Win64",
+				"Mac",
+				"Linux"
+			]
 		}
 	]
 }

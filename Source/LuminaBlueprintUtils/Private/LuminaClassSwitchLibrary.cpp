@@ -1,3 +1,5 @@
+// Copyright 2026 Lumina Interactive. All Rights Reserved.
+
 #include "LuminaClassSwitchLibrary.h"
 
 bool ULuminaClassSwitchLibrary::NotEqual_ClassClass(TSubclassOf<UObject> A, TSubclassOf<UObject> B)
